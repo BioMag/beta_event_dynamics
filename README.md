@@ -72,6 +72,39 @@ beta_event_dynamics
 
 ```
 
+Data is assumed to be organized as follows:
+
+```
+
+└─── MRI -> MRI images of the subject
+|  └─── subject-01
+└─── processed -> Processed files od the subjects
+|  └─── subject-01
+|    └─── ses-01
+|      └─── noise_cov
+|      └─── forward
+|      └─── HMM_output
+|      └─── stcs
+|      └─── annot
+|      └─── inverse
+|      └─── ica
+|      └─── data_mat
+|  └─── characteristics_csvs -> CSVs of the characteristics
+|    └─── EA_csv
+|    └─── SLT_csv
+|    └─── dispersion_csv
+|    └─── rate_csv
+|    └─── FO_csv
+|  └─── coincidences  -> files needed for the coincidence calculations
+|    └─── coincidence_maps
+|  └─── spatial_clusters
+└─── BIDS -> BIDSified data
+|  └─── subject-01
+|    └─── ses-01
+|    └─── meg
+|____group_model_1.mat -> group model
+
+```
 
 
 
