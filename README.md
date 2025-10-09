@@ -71,6 +71,9 @@ beta_event_dynamics
 │    └─── bash_group_run.sh
 
 ```
+Python scripts contains basically the MEG data preprocessing steps and data transformation from the sensor level to the source level. In addition the Python scipts contains the plotting routines and implementations for the statistical testing.
+
+Matlab codes includes the scripts to make HMM group model and the indivudual trained models.
 
 Data is assumed to be organized as follows:
 
@@ -106,7 +109,4 @@ Data is assumed to be organized as follows:
 
 ```
 
-
-
-
-
+The codes were developed using Python version 3.10.14 and mne-python version 1.7.0.
