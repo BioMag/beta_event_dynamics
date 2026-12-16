@@ -17,7 +17,7 @@ from config import fname
 from settings_hmm_beta import (state_mapping, n_labels, job_id, sessions, sfreq, task)
 
 # Read the subjects
-df_subjects = pd.read_csv("subject_text_files/list_of_subjects.txt", names=["subject"])
+df_subjects = pd.read_csv(parent_dir + "/subject_text_files/list_of_all_subjects.txt", names=["subject"])
 
 # Sorted mapping
 sorted_map = sorted(state_mapping.items(), key=lambda x: x[1])
@@ -59,7 +59,6 @@ for j, session in enumerate(sessions):
                     sens_id = "sens" + str(sens_i + 1)
                     vmap_sens = hmm_dual_dict["output"][sens_id][0][0]["viterbi"][0][0]
 
-                    
                     vmap_multiply = (vmap_sens == (s_key_i+1)).astype(int)
                     vmap_multiply = np.squeeze(vmap_multiply)[:]
 
@@ -70,7 +69,7 @@ for j, session in enumerate(sessions):
                     wt = np.array([len(zeros[i]) for i in range(len(zeros))])
 
                     # Calculate dispersion
-                    dispersion = np.mean(wt) / np.std(wt)
+                    dispersion = np.std(wt) / np.mean(wt)
                     dict_append_dispersion[sens_id] = dispersion
 
                     # Calculate rate

@@ -94,4 +94,5 @@ for low_high in ["low"]:#,"gam","bl"]:
     cbar = mne.viz.plot_brain_colorbar(cbar_ax, clim,colormap='magma')
     cbar.set_label('FO')
 
+
 plt.show()

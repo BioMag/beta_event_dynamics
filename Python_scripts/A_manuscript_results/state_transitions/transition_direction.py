@@ -21,7 +21,7 @@ from mne.stats import permutation_cluster_1samp_test
 from scipy import stats as stats
 
 # Read the subjects
-df_subjects = pd.read_csv("subject_text_files/list_of_subjects.txt", names=["subject"])
+df_subjects = pd.read_csv(parent_dir + "/subject_text_files/list_of_subjects.txt", names=["subject"])
 
 # Sorted mapping
 sorted_map = sorted(state_mapping.items(), key=lambda x: x[1])
@@ -71,7 +71,8 @@ for i, row in df_subjects.iterrows():
                 change_time = idx_seq[state_seq_i][-1]%task_parameters[task]['n_of_tp']
 
                 all_states_dict[i,parcel_i,state_from-1,state_to-1,change_time] += 1
-
+            
+            all_states_dict[i,parcel_i,:,:,:] /= n_of_epochs
 
 # Pick only the interesting areas
 labels = ['precentral_12-rh',]
@@ -130,7 +131,7 @@ for from_s in range(0,4):
     axes[0,from_s].axvline(x=0, color='black', linestyle='--' )
     axes[0,from_s].axvline(x=2, color='black', linestyle='--')
     axes[0,from_s].set_xlim(-1,6)
-    axes[0,from_s].set_ylim(0,0.6)
+    axes[0,from_s].set_ylim(0,0.012)
     axes[0,from_s].grid()
 
 # Make the TO plot
@@ -148,7 +149,7 @@ for to_s in range(0,4):
     axes[1,to_s].axvline(x=0, color='black', linestyle='--' )
     axes[1,to_s].axvline(x=2, color='black', linestyle='--')
     axes[1,to_s].set_xlim(-1,6)
-    axes[1,to_s].set_ylim(0,0.6)
+    axes[1,to_s].set_ylim(0,0.012)
     axes[1,to_s].grid()
 
 
@@ -207,8 +208,9 @@ for from_to_s in range(0,4):
     axes[2,from_to_s].axvline(x=0, color='black', linestyle='--' )
     axes[2,from_to_s].axvline(x=2, color='black', linestyle='--')
     axes[2,from_to_s].set_xlim(-1,6)
-    axes[2,from_to_s].set_ylim(-0.3,0.3)
+    axes[2,from_to_s].set_ylim(-0.005,0.005)
     axes[2,from_to_s].grid()
 
-plt.tight_layout()
+fig.tight_layout()
+fig.savefig('/Users/saratuomaala/Documents/Work/HMM_beta/HMM_neuro/Figures/FIG4_transitions/transitions_task_leftmotor.svg')
 plt.show()

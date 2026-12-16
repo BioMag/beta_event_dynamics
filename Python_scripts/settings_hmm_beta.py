@@ -7,7 +7,7 @@ Settings file
 Configuration parameters for beta event characterization.
 """
 # Task
-task = "leftmotor"
+task = "leftmotor"#"restEO"#"leftmotor"
 
 # Session
 sessions = ["01"]
@@ -20,7 +20,7 @@ sfreq = 200
 
 n_labels = 450 # left: 226, right: 224, both: 450
 lag = 8
-job_id = "job_source_2"
+job_id = "_job_source_2"
 group_id = "group_model_1"
 ch_type = 'source-ave'
 side = "both"
